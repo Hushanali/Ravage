@@ -1,0 +1,216 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── CSS Variables ─────────────────────────────────── */
+:root {
+  /* Fonts are now controlled by Next.js */
+  /* DO NOT define font names manually here */
+
+  --ravage-red: #dc2626;
+  --ravage-red-dark: #991b1b;
+  --ravage-black: #09090b;
+  --ravage-surface: #18181b;
+  --ravage-surface-2: #27272a;
+  --ravage-border: #3f3f46;
+  --ravage-muted: #71717a;
+  --ravage-text: #fafafa;
+}
+
+/* ─── Base ──────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--ravage-black);
+  color: var(--ravage-text);
+  font-family: var(--font-barlow), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Scrollbar ─────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--ravage-black);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--ravage-border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ravage-red);
+}
+
+/* ─── Typography utilities ──────────────────────────── */
+.font-display {
+  font-family: var(--font-bebas), sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.font-condensed {
+  font-family: var(--font-barlow), sans-serif;
+}
+
+/* ─── Red glow effects ──────────────────────────────── */
+.glow-red {
+  box-shadow: 0 0 20px rgba(220, 38, 38, 0.35);
+}
+
+.glow-red-hover:hover {
+  box-shadow: 0 0 28px rgba(220, 38, 38, 0.55);
+}
+
+/* ─── Selection ─────────────────────────────────────── */
+::selection {
+  background: var(--ravage-red);
+  color: white;
+}
+
+/* ─── Page transitions ──────────────────────────────── */
+.page-enter {
+  animation: fadeUp 0.4s ease-out forwards;
+}
+
+/* ─── Grid overlay pattern ──────────────────────────── */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(220, 38, 38, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(220, 38, 38, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ─── Keyframes ─────────────────────────────────────── */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: -200% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+
+/* ─── Skeleton loader ───────────────────────────────── */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--ravage-surface) 25%,
+    var(--ravage-surface-2) 50%,
+    var(--ravage-surface) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* ─── Button base ───────────────────────────────────── */
+.btn-ravage {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-barlow), sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 14px 32px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-ravage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.08);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.btn-ravage:hover::after {
+  opacity: 1;
+}
+
+.btn-ravage:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: var(--ravage-red);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #b91c1c;
+}
+
+.btn-outline {
+  background: transparent;
+  color: white;
+  border: 1px solid var(--ravage-border);
+}
+
+.btn-outline:hover {
+  border-color: var(--ravage-red);
+  color: var(--ravage-red);
+}
+
+/* ─── Input base ────────────────────────────────────── */
+.input-ravage {
+  width: 100%;
+  background: var(--ravage-surface);
+  border: 1px solid var(--ravage-border);
+  color: var(--ravage-text);
+  padding: 12px 16px;
+  font-family: var(--font-barlow), sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.input-ravage:focus {
+  border-color: var(--ravage-red);
+}
+
+.input-ravage::placeholder {
+  color: var(--ravage-muted);
+}
